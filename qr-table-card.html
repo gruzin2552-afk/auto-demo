@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="carbon-amber">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR-табличка A5 в клиентскую зону СТО — Печать / PDF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    [data-theme="carbon-amber"] {
+      --card-bg: #111419;
+      --card-border: #3a3222;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #e8a838;
+      --accent-soft: rgba(232, 168, 56, 0.16);
+    }
+
+    [data-theme="racing-red"] {
+      --card-bg: #121015;
+      --card-border: #462328;
+      --text: #f6f4f7;
+      --muted: #a49cab;
+      --accent: #ef3b3a;
+      --accent-soft: rgba(239, 59, 58, 0.16);
+    }
+
+    [data-theme="cobalt-tech"] {
+      --card-bg: #0c1424;
+      --card-border: #22395e;
+      --text: #f1f6fd;
+      --muted: #93a7c4;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+    }
+
+    [data-theme="arctic-clean"] {
+      --card-bg: #f8fafc;
+      --card-border: #cbd5e1;
+      --text: #131820;
+      --muted: #5d687a;
+      --accent: #1d4ed8;
+      --accent-soft: rgba(29, 78, 216, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Manrope", -apple-system, sans-serif;
+      background: #1d2128;
+      color: #f3f5f8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+      gap: 18px;
+    }
+
+    .toolbar {
+      width: min(740px, 100%);
+      background: #0e1116;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toolbar__group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .t-btn {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e6ebf2;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .t-btn.active {
+      background: #ffffff;
+      color: #0e1116;
+    }
+
+    .t-print {
+      background: linear-gradient(135deg, #e8a838, #ef3b3a);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .hint-bar {
+      width: min(740px, 100%);
+      background: #141820;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.82rem;
+      color: #a6b0c0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hint-bar input {
+      flex: 1;
+      min-width: 240px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0d1015;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.84rem;
+    }
+
+    /* Лист A5 (148mm x 210mm) */
+    .a5-sheet {
+      width: 148mm;
+      height: 210mm;
+      background: var(--card-bg);
+      color: var(--text);
+      border-radius: 14px;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.45);
+      padding: 10mm;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .a5-frame {
+      flex: 1;
+      border: 1.5px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10mm 8mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .a5-brand {
+      font-family: "Oswald", sans-serif;
+      font-size: 27pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+
+    .a5-brand span {
+      color: var(--accent);
+    }
+
+    .a5-sub {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-top: 2.5mm;
+      font-weight: 700;
+    }
+
+    .a5-headline {
+      font-family: "Oswald", sans-serif;
+      font-size: 19pt;
+      text-transform: uppercase;
+      line-height: 1.15;
+      margin-top: 5mm;
+    }
+
+    .a5-headline em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .a5-bonus-pill {
+      display: inline-block;
+      margin: 4mm auto 0;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2.5mm 6mm;
+      border-radius: 8px;
+      font-size: 8.8pt;
+      font-weight: 800;
+    }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+      margin: 6mm 0;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      color: #131820;
+      border-radius: 12px;
+      padding: 5mm 4mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3mm;
+    }
+
+    .qr-tag {
+      font-size: 7.2pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b4690e;
+    }
+
+    .qr-box {
+      width: 34mm;
+      height: 34mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+    }
+
+    .qr-box svg,
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-title {
+      font-size: 9.5pt;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .qr-desc {
+      font-size: 7.4pt;
+      color: #5b6472;
+      line-height: 1.35;
+    }
+
+    .a5-footer {
+      border-top: 1px dashed var(--card-border);
+      padding-top: 4mm;
+      font-size: 8pt;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .a5-footer strong {
+      color: var(--text);
+    }
+
+    @page {
+      size: A5 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+        display: block;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .a5-sheet {
+        box-shadow: none;
+        border-radius: 0;
+        margin: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar no-print">
+    <div class="toolbar__group">
+      <strong style="font-size:0.84rem; margin-right:6px;">Стиль A5:</strong>
+      <button class="t-btn active" data-t="carbon-amber">Карбон</button>
+      <button class="t-btn" data-t="racing-red">Красный</button>
+      <button class="t-btn" data-t="cobalt-tech">Ксенон</button>
+      <button class="t-btn" data-t="arctic-clean">Светлый</button>
+    </div>
+    <div class="toolbar__group">
+      <a href="index.html" class="t-btn" style="text-decoration:none;">← Назад на сайт</a>
+      <button class="t-print" onclick="window.print()">🖨 Сохранить в PDF / Печать A5</button>
+    </div>
+  </div>
+
+  <div class="hint-bar no-print">
+    <span>Текст бонуса за отзыв:</span>
+    <input type="text" id="bonusInput" value="Дарим «Антидождь» или −10% за отзыв 🚗" />
+  </div>
+
+  <div class="a5-sheet">
+    <div class="a5-frame">
+      <div>
+        <div class="a5-brand" id="qrBrand">APEX <span>DETAILING</span></div>
+        <div class="a5-sub" id="qrSub">Студия детейлинга и бережного автосервиса</div>
+        <div class="a5-headline">Довольны <em>результатом?</em><br />Наведите камеру телефона</div>
+        <div class="a5-bonus-pill" id="qrBonusPill">Дарим «Антидождь» или −10% за отзыв 🚗</div>
+      </div>
+
+      <div class="qr-grid">
+        <div class="qr-card">
+          <div class="qr-tag">★ 1 МИНУТА</div>
+          <div class="qr-box" id="qrReviews"></div>
+          <div class="qr-title">Оставить отзыв<br />на Яндекс.Картах</div>
+          <div class="qr-desc">Покажите скрин приёмщику — сразу закрепим бонус за вашим авто</div>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-tag">🔥 ВЫГОДА −15%</div>
+          <div class="qr-box" id="qrVkBot"></div>
+          <div class="qr-title">Калькулятор и окна<br />в ВК-боте 24/7</div>
+          <div class="qr-desc">Быстрый расчёт сметы, оценка царапин по фото и срочные окна со скидкой</div>
+        </div>
+      </div>
+
+      <div class="a5-footer">
+        <div id="qrAddress"><strong>г. Москва</strong> • ул. Автозаводская, 23, стр. 4, бокс №2</div>
+        <div id="qrPhone">+7 (999) 888-77-66 • Ежедневно с 09:00 до 21:00</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script>
+    (function () {
+      const cfg = window.AUTO_CONFIG || {};
+      const params = new URLSearchParams(window.location.search);
+      const studioName = params.get("name") || cfg.studioName || "APEX DETAILING";
+      const city = params.get("city") || cfg.city || "";
+      const addr = params.get("addr") || cfg.address || "";
+      const phone = params.get("phone") || cfg.phoneDisplay || "";
+      const savedTheme = params.get("theme") || localStorage.getItem("auto_demo_theme") || cfg.theme || "carbon-amber";
+
+      function setTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        document.querySelectorAll("[data-t]").forEach((b) =>
+          b.classList.toggle("active", b.getAttribute("data-t") === t)
+        );
+      }
+      setTheme(savedTheme);
+      document.querySelectorAll("[data-t]").forEach((b) =>
+        b.addEventListener("click", () => setTheme(b.getAttribute("data-t")))
+      );
+
+      const parts = studioName.trim().split(/\s+/);
+      document.getElementById("qrBrand").innerHTML = parts.length >= 2
+        ? `${parts[0]} <span>${parts.slice(1).join(" ")}</span>`
+        : studioName;
+
+      if (cfg.studioSubtitle) document.getElementById("qrSub").textContent = cfg.studioSubtitle;
+      if (addr) document.getElementById("qrAddress").innerHTML = `<strong>${city}</strong> • ${addr}`;
+      if (phone) document.getElementById("qrPhone").textContent = `${phone} • ${cfg.workHours || ""}`;
+
+      const bonusInput = document.getElementById("bonusInput");
+      const bonusPill = document.getElementById("qrBonusPill");
+      bonusInput.addEventListener("input", () => (bonusPill.textContent = bonusInput.value));
+
+      function renderQr(containerId, url) {
+        const el = document.getElementById(containerId);
+        const safeUrl = url || "https://vk.com/";
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData(safeUrl);
+          qr.make();
+          el.innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
+        } else {
+          el.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(safeUrl)}" alt="QR" />`;
+        }
+      }
+
+      renderQr("qrReviews", cfg.links && cfg.links.yandexReviews);
+      renderQr("qrVkBot", cfg.links && cfg.links.vkBot);
+    })();
+  </script>
+</body>
+</html>

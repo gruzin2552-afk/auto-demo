@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="carbon-amber">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX DETAILING — Студия детейлинга и автосервиса</title>
+  <meta name="description" content="Полировка, керамика, бронеплёнка PPF, химчистка и плановое ТО с гарантией по заказ-наряду. Рассчитайте цену по классу авто онлайн за 20 секунд." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ДЕМО-ПАНЕЛЬ (скрывается через demoMode: false в config.js или ?clean=1 в ссылке) -->
+  <div class="demo-bar" id="demoBar">
+    <div class="container demo-bar__inner">
+      <div class="demo-bar__left">
+        <span class="demo-pill">Показ клиенту</span>
+        <span>Стиль в 1 клик:</span>
+      </div>
+      <div class="demo-bar__controls">
+        <button class="theme-dot active" data-set-theme="carbon-amber">
+          <span class="swatch" style="background:#e8a838"></span>Карбон
+        </button>
+        <button class="theme-dot" data-set-theme="racing-red">
+          <span class="swatch" style="background:#ef3b3a"></span>Красный
+        </button>
+        <button class="theme-dot" data-set-theme="cobalt-tech">
+          <span class="swatch" style="background:#3b82f6"></span>Ксенон
+        </button>
+        <button class="theme-dot" data-set-theme="arctic-clean">
+          <span class="swatch" style="background:#f5f7fa"></span>Светлый
+        </button>
+        <button class="demo-btn-fit" id="toggleCustomizerBtn">⚡ Примерить под клиента</button>
+        <a class="demo-qr-link" id="demoQrLink" href="qr-table-card.html" target="_blank">🖨 QR-табличка A5</a>
+        <button class="demo-close" id="hideDemoBarBtn" title="Скрыть демо-панель на время показа">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВЫДВИЖНАЯ ПАНЕЛЬ ЖИВОЙ ПРИМЕРКИ ПОД КОНКРЕТНЫЙ АВТОСЕРВИС -->
+  <div class="customizer-drawer" id="customizerDrawer">
+    <div class="container">
+      <div class="customizer-grid">
+        <div class="customizer-field">
+          <label for="fitName">Название СТО / Детейлинга</label>
+          <input type="text" id="fitName" placeholder="Например: ГАРАЖ ПРОФИ" />
+        </div>
+        <div class="customizer-field">
+          <label for="fitCity">Город</label>
+          <input type="text" id="fitCity" placeholder="Например: г. Казань" />
+        </div>
+        <div class="customizer-field">
+          <label for="fitAddr">Адрес бокса</label>
+          <input type="text" id="fitAddr" placeholder="ул. Ленина, 42, бокс 3" />
+        </div>
+        <div class="customizer-field">
+          <label for="fitPhone">Телефон</label>
+          <input type="text" id="fitPhone" placeholder="+7 (999) 000-00-00" />
+        </div>
+      </div>
+      <div class="customizer-actions">
+        <span>Изменения применяются сразу на всём сайте, в ВК-боте и в QR-табличке A5.</span>
+        <div class="customizer-btns">
+          <button class="btn btn--primary btn--sm" id="copyClientLinkBtn">📋 Скопировать персональную ссылку клиенту</button>
+          <button class="btn btn--outline btn--sm" id="resetFitBtn" style="color:#d6dce6; border-color:rgba(255,255,255,0.2);">Сбросить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ШАПКА -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="brand">
+        <div class="brand__name" id="brandLogo">APEX <span>DETAILING</span></div>
+        <div class="brand__sub" data-bind="studioSubtitle">Студия детейлинга и бережного автосервиса</div>
+      </a>
+
+      <nav class="nav" id="mainNav">
+        <a href="#standards">Стандарты</a>
+        <a href="#price">Прайс</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#cases">Кейсы</a>
+        <a href="#vk-bot">ВК-бот</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="btn btn--primary btn--sm" id="openModalBtn">Записаться в бокс</button>
+        <button class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <div class="hero__rating">
+            <span class="stars">★★★★★</span>
+            <span id="heroRatingText">4.9 на Яндекс.Картах • 214 отзывов</span>
+          </div>
+
+          <h1 class="hero__title">
+            Детейлинг и сервис <span>премиум-класса</span> с честной ценой
+          </h1>
+
+          <p class="hero__desc">
+            Полировка, керамика 9H, бронеплёнка PPF, химчистка и плановое ТО в тёплом охраняемом боксе. Видеоотчёт каждого этапа в Telegram и расчёт стоимости за 20 секунд.
+          </p>
+
+          <div class="hero__bonus" id="heroBonus">
+            🎁 Антидождь на лобовое стекло в подарок при первом визите
+          </div>
+
+          <div class="hero__cta">
+            <a href="#calculator" class="btn btn--primary">Рассчитать по авто 🚗</a>
+            <a href="#vk-bot" class="btn btn--outline">Попробовать ВК-бота 🔧</a>
+          </div>
+
+          <div class="hero__stats">
+            <div>
+              <div class="stat__num" data-bind="guaranteeText">До 2 лет</div>
+              <div class="stat__label">гарантия по договору</div>
+            </div>
+            <div>
+              <div class="stat__num">−10%</div>
+              <div class="stat__label">на комплекс от 2 услуг</div>
+            </div>
+            <div>
+              <div class="stat__num">24/7</div>
+              <div class="stat__label">расчёт и запись в ВК</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ИНТЕРАКТИВНАЯ СХЕМА ЗОН ЗАЩИТЫ АВТО -->
+        <div class="hero-bay">
+          <div class="hero-bay__top">
+            <div class="bay-status">
+              <span class="pulse"></span>
+              <span data-bind="nearestSlotText">Бокс свободен: завтра с 10:00</span>
+            </div>
+            <span style="font-size:0.74rem; color: var(--text-muted); font-weight:700;">ИНТЕРАКТИВ</span>
+          </div>
+
+          <div class="bay-svg-stage">
+            <svg class="car-svg" viewBox="0 0 600 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Схема зон детейлинга автомобиля">
+              <!-- Полоса пола / свечение -->
+              <ellipse cx="300" cy="186" rx="245" ry="14" fill="currentColor" opacity="0.12" />
+              <!-- Основной силуэт кузова -->
+              <path id="svgBody" d="M62 146 C62 122, 90 104, 152 96 L232 54 C265 40, 345 40, 396 58 L470 94 C520 99, 550 116, 552 142 L550 158 C550 165, 542 170, 530 170 L495 170 A42 42 0 0 0 411 170 L195 170 A42 42 0 0 0 111 170 L78 170 C67 170, 62 162, 62 146 Z" fill="var(--surface-elevated)" stroke="var(--text-muted)" stroke-width="2.5" />
+              <!-- Зона 1: Передняя часть (Бронеплёнка PPF — капот, бампер, фары) -->
+              <path id="zonePpf" d="M412 94 L470 94 C520 99, 550 116, 552 142 L550 158 C550 165, 542 170, 530 170 L495 170 A42 42 0 0 0 411 170 L405 170 L412 94 Z" fill="var(--accent)" opacity="0.34" stroke="var(--accent)" stroke-width="2.5" />
+              <!-- Зона 2: Весь кузов (Керамика / Полировка) -->
+              <path id="zoneCeramic" d="M62 146 C62 122, 90 104, 152 96 L232 54 C265 40, 345 40, 396 58 L470 94 C520 99, 550 116, 552 142 L550 158 L66 158 Z" fill="var(--accent)" opacity="0" stroke="var(--accent)" stroke-width="2.5" />
+              <!-- Зона 3: Остекление / Салон (Химчистка + Антидождь) -->
+              <path id="zoneSalon" d="M174 94 L236 62 C266 50, 338 50, 386 66 L432 94 Z" fill="var(--bg)" stroke="var(--text-muted)" stroke-width="2" />
+              <line x1="296" y1="53" x2="290" y2="94" stroke="var(--text-muted)" stroke-width="2" />
+              <!-- Фары -->
+              <path d="M518 118 L544 123 L538 134 L512 128 Z" fill="var(--accent)" />
+              <path d="M68 124 L92 120 L95 130 L70 134 Z" fill="#ef4444" opacity="0.85" />
+              <!-- Колёса -->
+              <circle cx="153" cy="166" r="34" fill="var(--bg)" stroke="var(--text-muted)" stroke-width="4" />
+              <circle cx="153" cy="166" r="18" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 5" />
+              <circle cx="153" cy="166" r="6" fill="var(--accent)" />
+              <circle cx="453" cy="166" r="34" fill="var(--bg)" stroke="var(--text-muted)" stroke-width="4" />
+              <circle cx="453" cy="166" r="18" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 5" />
+              <circle cx="453" cy="166" r="6" fill="var(--accent)" />
+            </svg>
+          </div>
+
+          <div class="zone-pills" id="zonePills">
+            <button class="zone-pill active" data-zone="ppf">
+              <div class="zone-pill__k">Зона риска</div>
+              <div class="zone-pill__v">Броня PPF</div>
+            </button>
+            <button class="zone-pill" data-zone="ceramic">
+              <div class="zone-pill__k">Весь кузов</div>
+              <div class="zone-pill__v">Полировка + 9H</div>
+            </button>
+            <button class="zone-pill" data-zone="salon">
+              <div class="zone-pill__k">Салон</div>
+              <div class="zone-pill__v">Химчистка</div>
+            </button>
+          </div>
+
+          <div class="hero-bay__note">
+            <span id="zoneNoteText"><strong>Бронеплёнка PPF (200 мкм):</strong> капот, бампер, фары, крылья, зеркала — защита от сколов на 5+ лет.</span>
+            <strong id="zoneNotePrice" style="color:var(--accent); white-space:nowrap;">от 55 000 ₽</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СТАНДАРТЫ -->
+    <section class="section section--soft" id="standards">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__eyebrow">Прозрачность на каждом этапе</div>
+            <h2 class="section__title">Почему нам доверяют дорогие авто</h2>
+          </div>
+          <p class="section__sub">
+            Никаких «внезапных доплат» при выдаче и сомнительной химии — всё фиксируется в заказ-наряде.
+          </p>
+        </div>
+
+        <div class="grid-3" id="standardsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ПРАЙС -->
+    <section class="section" id="price">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__eyebrow">Базовый прайс-лист (седан / хэтчбек)</div>
+            <h2 class="section__title">Услуги и стоимость</h2>
+          </div>
+          <p class="section__sub">
+            Точный расчёт с учётом класса вашего авто и комплексной скидки −10% смотрите в калькуляторе ниже.
+          </p>
+        </div>
+
+        <div class="price-toolbar">
+          <div class="tabs" id="priceTabs">
+            <button class="tab active" data-cat="all">Все услуги</button>
+            <button class="tab" data-cat="polish">Полировка и керамика</button>
+            <button class="tab" data-cat="clean">Химчистка</button>
+            <button class="tab" data-cat="ppf">Бронеплёнка PPF</button>
+            <button class="tab" data-cat="service">ТО и сервис</button>
+          </div>
+          <div class="sheet-status" id="sheetStatus">
+            <span class="dot"></span>
+            <span>Актуальный прайс центра</span>
+          </div>
+        </div>
+
+        <div class="price-grid" id="priceGrid"></div>
+      </div>
+    </section>
+
+    <!-- КАЛЬКУЛЯТОР ПО КЛАССУ АВТО -->
+    <section class="section section--soft" id="calculator">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__eyebrow">Расчёт стоимости за 20 секунд</div>
+            <h2 class="section__title">Калькулятор по классу авто</h2>
+          </div>
+          <p class="section__sub">
+            Выберите класс автомобиля и отметьте одну или несколько услуг — при выборе от 2 услуг автоматически применится комплексная скидка 10%.
+          </p>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-steps">
+            <div class="calc-group">
+              <div class="calc-group__title"><span class="calc-group__num">1</span> Выберите класс вашего автомобиля</div>
+              <div class="calc-options" id="calcClassOptions"></div>
+            </div>
+
+            <div class="calc-group">
+              <div class="calc-group__title"><span class="calc-group__num">2</span> Отметьте нужные услуги (можно несколько)</div>
+              <div class="calc-options" id="calcServiceOptions"></div>
+            </div>
+          </div>
+
+          <aside class="calc-summary">
+            <div class="calc-summary__label">Предварительная смета</div>
+            <div class="calc-summary__car" id="calcCarLabel">Класс: Седан / Хэтчбек</div>
+            <div class="calc-summary__total" id="calcTotal">16 000 ₽</div>
+            <div class="calc-summary__time" id="calcTime">⏱ Срок работ: ~9 часов (1 день)</div>
+
+            <ul class="calc-summary__list" id="calcList"></ul>
+
+            <div class="calc-summary__discount" id="calcDiscountNote">
+              💡 Добавьте ещё 1 услугу и получите комплексную скидку −10%
+            </div>
+
+            <div class="calc-summary__actions">
+              <button class="btn btn--primary btn--full" id="sendCalcToBotBtn">
+                Отправить смету в ВК-бота 🔧
+              </button>
+              <a href="#" target="_blank" class="btn btn--outline btn--full" id="calcTgBtn">
+                Уточнить в Telegram ↗
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- КЕЙСЫ -->
+    <section class="section" id="cases">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__eyebrow">Реальный результат в боксе</div>
+            <h2 class="section__title">Выполненные проекты и эффект полировки</h2>
+          </div>
+          <p class="section__sub">
+            Потяните ползунок ниже, чтобы увидеть разницу после восстановительной полировки и нанесения 2 слоёв керамики 9H.
+          </p>
+        </div>
+
+        <!-- Интерактивный слайдер До / После -->
+        <div class="ba-showcase">
+          <div>
+            <span class="price-badge">Восстановительная полировка + 9H</span>
+            <h3 class="display" style="font-size:1.65rem; margin:12px 0 8px;">Убираем до 95% паутинки и матовости лака</h3>
+            <p class="card__text" style="margin-bottom:16px;">
+              Многоступенчатая полировка без перегрева лака + 2 слоя керамического состава возвращают глубокий «мокрый» блеск и мощный гидрофоб на 24 месяца.
+            </p>
+            <button class="btn btn--primary btn--sm" id="baBookBtn">Рассчитать полировку на моё авто →</button>
+          </div>
+
+          <div class="ba-slider-box" id="baBox">
+            <div class="ba-layer ba-layer--after">
+              <span class="ba-badge ba-badge--after">После • Глянец 9H</span>
+            </div>
+            <div class="ba-layer ba-layer--before" id="baBefore">
+              <span class="ba-badge ba-badge--before">До • Паутинка и царапины</span>
+            </div>
+            <div class="ba-divider" id="baDivider">
+              <div class="ba-handle">⇄</div>
+            </div>
+            <input type="range" class="ba-range" id="baRange" min="10" max="90" value="50" aria-label="Сравнение До и После полировки" />
+          </div>
+        </div>
+
+        <div class="grid-3" id="casesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ИНТЕРАКТИВНЫЙ ВК-БОТ -->
+    <section class="section section--soft" id="vk-bot">
+      <div class="container vk-showcase">
+        <div>
+          <div class="section__eyebrow">Виртуальный мастер-приёмщик 24/7</div>
+          <h2 class="section__title">Попробуйте ВК-бота автосервиса прямо здесь</h2>
+          <p class="section__sub" style="margin-top: 14px;">
+            Пока приёмщик на подъёмнике или клиент пишет в 23:00 — бот в ВКонтакте сам уточняет класс авто, считает смету, принимает фото царапины на оценку и отправляет готовую карточку менеджеру.
+          </p>
+
+          <ul class="vk-features">
+            <li>
+              <span class="vk-check">✓</span>
+              <span><strong>Калькулятор по классу авто</strong> — снимает 80% вопросов «сколько стоит полировка на X5?».</span>
+            </li>
+            <li>
+              <span class="vk-check">✓</span>
+              <span><strong>Оценка повреждений по фото</strong> — клиент кидает фото скола/салона, бот переводит на приёмщика.</span>
+            </li>
+            <li>
+              <span class="vk-check">✓</span>
+              <span><strong>Срочные окна в боксе</strong> — рассылка по базе автовладельцев, если освободился подъёмник или пост.</span>
+            </li>
+            <li>
+              <span class="vk-check">✓</span>
+              <span><strong>Мгновенная карточка менеджеру</strong> — оформите тестовую запись справа и посмотрите уведомление!</span>
+            </li>
+          </ul>
+
+          <div class="hero__cta" style="margin-bottom: 0;">
+            <a href="#" target="_blank" class="btn btn--primary" id="realVkBotLink">Открыть бота в ВК ↗</a>
+            <a href="qr-table-card.html" target="_blank" class="btn btn--outline" id="vkQrLink">QR-табличка на ресепшен 🖨</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="vk-phone">
+            <div class="vk-phone__header">
+              <div class="vk-phone__profile">
+                <div class="vk-avatar">APX</div>
+                <div>
+                  <div class="vk-phone__name" id="vkHeaderName">APEX DETAILING • Бот</div>
+                  <div class="vk-phone__status">● онлайн, отвечает за 1 сек</div>
+                </div>
+              </div>
+              <button class="vk-reset-btn" id="vkResetBtn">Сначала ↺</button>
+            </div>
+
+            <div class="vk-messages" id="vkMessages"></div>
+            <div class="vk-keyboard" id="vkKeyboard"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__eyebrow">Живая репутация на картах</div>
+            <h2 class="section__title">Отзывы автовладельцев</h2>
+          </div>
+          <a href="#" target="_blank" class="btn btn--outline btn--sm" id="allReviewsLink">Все отзывы на Яндекс.Картах ↗</a>
+        </div>
+
+        <div class="grid-3" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section class="section section--soft" id="contacts">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__eyebrow">Удобный заезд и тёплый бокс</div>
+            <h2 class="section__title">Контакты и схема проезда</h2>
+          </div>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="card">
+            <h3 class="display" style="font-size:1.7rem; margin-bottom: 4px;" data-bind="studioName">APEX DETAILING</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;" data-bind="studioSubtitle"></p>
+
+            <div class="contact-list">
+              <div class="contact-row">
+                <div class="contact-row__icon">📍</div>
+                <div>
+                  <div class="contact-row__label">Адрес бокса</div>
+                  <div class="contact-row__val" id="contactAddress"></div>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-row__icon">🧭</div>
+                <div>
+                  <div class="contact-row__label">Как заехать</div>
+                  <div class="contact-row__val" style="font-weight:500; font-size:0.88rem;" data-bind="routeHint"></div>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-row__icon">🕒</div>
+                <div>
+                  <div class="contact-row__label">Режим работы</div>
+                  <div class="contact-row__val" data-bind="workHours"></div>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-row__icon">📞</div>
+                <div>
+                  <div class="contact-row__label">Приёмка и запись</div>
+                  <a href="#" class="contact-row__val" id="contactPhone"></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-buttons">
+              <a href="#" target="_blank" class="btn btn--primary btn--sm" id="contactVkBtn">ВК-бот 24/7</a>
+              <a href="#" target="_blank" class="btn btn--soft btn--sm" id="contactTgBtn">Telegram</a>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:18px;">
+            <div class="box-visual">
+              <div>
+                <span class="price-badge">Охраняемая территория 24/7</span>
+                <h3 class="display" style="font-size:1.55rem; margin-top:14px;">Тёплый бокс на 3 поста + клиентская зона</h3>
+                <p style="color:var(--text-muted); font-size:0.88rem; margin-top:8px;">
+                  Вы можете подождать плановое ТО с чашкой кофе и Wi-Fi, либо оставить авто под видеонаблюдением на детейлинг-комплекс.
+                </p>
+              </div>
+              <div style="font-size:0.86rem; font-weight:700; color:var(--accent);" id="mapPinText"></div>
+            </div>
+            <div class="contact-buttons">
+              <a href="#" target="_blank" class="btn btn--primary btn--sm" id="yandexMapsBtn" style="flex:1;">Маршрут в Яндекс.Картах</a>
+              <a href="#" target="_blank" class="btn btn--outline btn--sm" id="twoGisBtn" style="flex:1;">Открыть в 2ГИС</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>© <span id="footerYear"></span> <span data-bind="studioName">APEX DETAILING</span>. Официальный заказ-наряд и гарантия.</div>
+      <div>Сайт без абонентской платы • Прайс обновляется с телефона</div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛКА БЫСТРОЙ ЗАПИСИ В БОКС -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModalBtn" aria-label="Закрыть">✕</button>
+      <div class="section__eyebrow">Ответ приёмщика за 10 минут</div>
+      <h3 class="display" style="font-size:1.7rem;">Записаться в бокс</h3>
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
+        Оставьте марку авто и телефон — закрепим пост и назовём точную стоимость без доплат.
+      </p>
+      <form class="form-stack" id="quickBookForm">
+        <div class="form-field">
+          <label for="qbCar">Марка и модель авто</label>
+          <input type="text" id="qbCar" required placeholder="Например: BMW X5 или Geely Monjaro" />
+        </div>
+        <div class="form-field">
+          <label for="qbService">Что нужно сделать?</label>
+          <select id="qbService">
+            <option>Полировка + Керамика 9H</option>
+            <option>Бронеплёнка PPF (зоны риска)</option>
+            <option>Детейлинг-химчистка салона</option>
+            <option>Плановое ТО + диагностика</option>
+            <option>Оценка царапин / сколов по фото</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="qbPhone">Ваш телефон или Telegram</label>
+          <input type="text" id="qbPhone" required placeholder="+7 (999) 123-45-67" />
+        </div>
+        <button type="submit" class="btn btn--primary btn--full" style="margin-top:6px;">Отправить заявку в бокс →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ ПРИЁМЩИКУ -->
+  <div class="vk-master-toast" id="masterToast">
+    <div class="vk-master-toast__title">🔔 Уведомление мастеру-приёмщику в ЛС</div>
+    <div id="masterToastBody"></div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
